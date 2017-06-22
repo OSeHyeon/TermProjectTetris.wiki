@@ -2,13 +2,13 @@
 
 make tetris for linux
 
-#1.
+##1.
 
 tetris logic; GameLogic
 
 tetris block ; block, gotoxy
 
-#2. 
+##2. 
 
 tetris logic; GameLogic
 
@@ -16,7 +16,7 @@ tetris block ; block, gotoxy
 
 tetris UI ; block color
 
-#3.
+##3.
 
 tetris logic; GameLogic
 
@@ -24,7 +24,7 @@ tetris block ; block
 
 tetris UI ; gotoxy, block color
 
-#todo.
+##todo.
 
 todo 1. auto-generated destructor
 
