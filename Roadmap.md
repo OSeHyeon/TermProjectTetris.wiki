@@ -23,8 +23,8 @@ GameLogic
 ### tetris block
 block
 ### tetris UI
-gotoxy
-block color
+#### gotoxy
+#### block color
 
 ## todo
 ### auto-generated destructor
