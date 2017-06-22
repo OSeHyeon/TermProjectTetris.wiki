@@ -1,4 +1,4 @@
-# target.
+# target
 make tetris for linux
 
 ## ver1
