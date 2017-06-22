@@ -43,6 +43,7 @@ void gotoxy(int x, int y) {
 
 # (3). 테트리스의 점수 구현.
 switch (lineCount) {
+
 	case 1:
 
 		score += 100;
@@ -90,6 +91,7 @@ switch (lineCount) {
 
 # (3-1). 테트리스의 레벨(난이도) 구현.
 void GameLogic::nextLevel() {
+
 	printColorString(30, 3, 0, "LEVEL");
 
 	char score[10];
@@ -105,7 +107,9 @@ void GameLogic::nextLevel() {
 	if (interval <= 0) {
 
 		gameClear();
+
 	}
+
 }
 
  점수와 관계없이 해당 레벨에서 삭제한 줄의 개수가 20개 이상이 되면 다음 레벨로 한 단계 상승하게 된다.
