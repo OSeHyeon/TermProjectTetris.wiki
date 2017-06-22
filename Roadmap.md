@@ -1,15 +1,14 @@
 # target.
 make tetris for linux
 
-## 1.
+## ver1
 ### tetris logic 
 GameLogic
-
-### tetris block ;
+### tetris block
 block
 gotoxy
 
-## 2. 
+## ver2
 ### tetris
 logicGameLogic
 ### tetris block
@@ -18,7 +17,7 @@ gotoxy
 ### tetris UI
 block color
 
-## 3.
+## ver3
 ### tetris logic
 GameLogic
 ### tetris block
@@ -27,9 +26,10 @@ block
 gotoxy
 block color
 
-## todo.
-auto-generated destructor
-gameClear()
-game start page
-game clear page ; compare user score with 3 high scores & change rank if it needs
+## todo
+### auto-generated destructor
+### gameClear()
+### game start page
+### game clear page
+#### compare user score with 3 high scores & change rank if it needs
 
