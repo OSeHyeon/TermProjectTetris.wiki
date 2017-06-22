@@ -43,7 +43,6 @@ void gotoxy(int x, int y) {
 
 # (3). 테트리스의 점수 구현.
 switch (lineCount) {
-
 	case 1:
 
 		score += 100;
@@ -84,7 +83,6 @@ switch (lineCount) {
 	if (clearLines >= 20) {
 
 		nextLevel();
-
 	}
 
  프로그램에서 정해둔 좌우 폭의 모든 칸을 블록으로 채워 넣었을 때에 해당 줄이 사라지며 점수가 상승하게 된다.
@@ -92,7 +90,6 @@ switch (lineCount) {
 
 # (3-1). 테트리스의 레벨(난이도) 구현.
 void GameLogic::nextLevel() {
-
 	printColorString(30, 3, 0, "LEVEL");
 
 	char score[10];
@@ -108,7 +105,6 @@ void GameLogic::nextLevel() {
 	if (interval <= 0) {
 
 		gameClear();
-
 	}
 }
 
