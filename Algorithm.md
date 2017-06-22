@@ -109,7 +109,6 @@ void GameLogic::nextLevel() {
 		gameClear();
 
 	}
-
 }
 
  점수와 관계없이 해당 레벨에서 삭제한 줄의 개수가 20개 이상이 되면 다음 레벨로 한 단계 상승하게 된다.
