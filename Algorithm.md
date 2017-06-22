@@ -45,44 +45,25 @@ void gotoxy(int x, int y) {
 switch (lineCount) {
 
 	case 1:
-
 		score += 100;
-
 		break;
-
 	case 2:
-
 		score += 300;
-
 		break;
-
 	case 3:
-
 		score += 500;
-
 		break;
-
 	case 4:
 		score += 800;
-
 		break;
-
 	default:
-
 		break;
-
 	}
-
 	clearLines += lineCount;
-
 	char l[4];
-
 	sprintf(l, "%d", clearLines);
-
 	printColorString(40, 15, 0, l);
-
 	if (clearLines >= 20) {
-
 		nextLevel();
 	}
 
@@ -93,21 +74,13 @@ switch (lineCount) {
 void GameLogic::nextLevel() {
 
 	printColorString(30, 3, 0, "LEVEL");
-
 	char score[10];
-
 	sprintf(score, "%2d", level);
-
 	printColorString(30, 4, 0, score);
-
 	clearLines = 0;
-
 	interval -= 5000;
-
 	if (interval <= 0) {
-
 		gameClear();
-
 	}
 }
 
