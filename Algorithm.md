@@ -1,5 +1,6 @@
 # 테트리스의 기본 조작.
-## 키보드의 상, 하, 좌, 우의 입력을 받음에 따라 즉각적으로 블록이 동작하게 된다.
+키보드의 상, 하, 좌, 우의 입력을 받음에 따라 즉각적으로 블록이 동작하게 된다.
+
 ▲ : 블록 회전
 
 ▼ : 블록을 아래로 한 칸 이동 (하드 다운)
@@ -27,9 +28,9 @@ void printColorString(int x, int y, int color, const char * str) {
 	if ((color >= 40 && color <= 47) || color == 0) {
 		gotoxy(x, y);
 		printf("\033[%dm%s\033[0m", color, str);
-
 	}
 }
+
 하나의 칸을 구현하고 이것들을 이어가는 형식으로 블록의 형태를 구현하였다. 색상이 없이 칸들로만 진행을 하게 되면 게임 진행에 방해되는 요소가 되었기에 각 블록마다 다른 색상을 부여함으로 보다 나은 서비스를 제공할 수 있었다. 리눅스에서 글자에 색을 입히는 것은 터미널 제어문자를 통해 가능한데 \333[숫자;숫자m 의 형삭으로 숫자의 값에 따라 배경과 글자색을 넣어줄 수가 있다.
 
 # (2-2). 테트리스 블록의 움직임 구현.
@@ -37,46 +38,79 @@ void gotoxy(int x, int y) {
 	printf("\033[%d;%df", y, x);
 	fflush(stdout);
 }
+
  위에서 생성된 블록은 차례로 clock함수로 발생되는 시간마다 한 칸씩 자동적으로 이동하게 된다. 사용자는 이 블록을 키보드의 좌, 우 키로 움직여 원하는 위치에 도달 시킬 수 있게 프로그램이 기능을 제공해야했고 그것은 대부분의 테트리스 코드에서 사용하는 gotoxy함수를 통해 가능했다. 보드의 특정 위치(커서)로 이동시키는 것을 \033[y값;x값f의 형식을 print 해줌으로 표현했고 clock마다의 즉각적인 대응을 제공하기 위해 print다음에 바로 ffulsh를 하여 화면상에 나타나게 한다.
 
 # (3). 테트리스의 점수 구현.
 switch (lineCount) {
+
 	case 1:
+
 		score += 100;
+
 		break;
+
 	case 2:
+
 		score += 300;
+
 		break;
+
 	case 3:
+
 		score += 500;
+
 		break;
+
 	case 4:
 		score += 800;
+
 		break;
+
 	default:
+
 		break;
+
 	}
+
 	clearLines += lineCount;
+
 	char l[4];
+
 	sprintf(l, "%d", clearLines);
+
 	printColorString(40, 15, 0, l);
+
 	if (clearLines >= 20) {
+
 		nextLevel();
+
 	}
+
  프로그램에서 정해둔 좌우 폭의 모든 칸을 블록으로 채워 넣었을 때에 해당 줄이 사라지며 점수가 상승하게 된다.
  한 번에 삭제한 줄의 개수를 체크하여 스위치 문으로 개수마다의 점수를 다르게 분배하여 콤보의 개념을 도입하였다. 없앤 줄의 개수는 우측 하단에 출력함으로서 플레이어가 현재 몇 개의 줄을 없앴는지에 대한 정보를 제공한다.
 
 # (3-1). 테트리스의 레벨(난이도) 구현.
 void GameLogic::nextLevel() {
+
 	printColorString(30, 3, 0, "LEVEL");
+
 	char score[10];
+
 	sprintf(score, "%2d", level);
+
 	printColorString(30, 4, 0, score);
+
 	clearLines = 0;
+
 	interval -= 5000;
+
 	if (interval <= 0) {
+
 		gameClear();
+
 	}
 }
+
  점수와 관계없이 해당 레벨에서 삭제한 줄의 개수가 20개 이상이 되면 다음 레벨로 한 단계 상승하게 된다.
  코드 내에 interval이라는 게임 진행속도에 관여하는 변수를 둠으로 서, 레벨 상승 시 마다 interval의 값을 일정하게 줄여가면서 빨라지는 게임 진행속도로 레벨 별 난이도를 표현하였다. 이렇게 레벨 마다 줄여나간 interval의 값이 음수가 될 때에 게임을 클리어 하는 조건으로 구현하였다.
