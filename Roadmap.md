@@ -1,4 +1,5 @@
-target. make tetris for linux
+ target.
+make tetris for linux
 
 
 1.
@@ -26,7 +27,7 @@ tetris block ; block
 tetris UI ; gotoxy, block color
 
 
-todo.
+ todo.
 
 todo 1. auto-generated destructor
 
