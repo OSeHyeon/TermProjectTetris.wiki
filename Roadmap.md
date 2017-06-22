@@ -1,19 +1,18 @@
-target.
- make tetris for linux
+target. make tetris for linux
 
 1.
- tetris logic; GameLogic
- tetris block ; block, gotoxy
+tetris logic; GameLogic
+tetris block ; block, gotoxy
 
 2. 
- tetris logic; GameLogic
- tetris block ; block, gotoxy
- tetris UI ; block color
+tetris logic; GameLogic
+tetris block ; block, gotoxy
+tetris UI ; block color
 
 3.
- tetris logic; GameLogic
- tetris block ; block
- tetris UI ; gotoxy, block color
+tetris logic; GameLogic
+tetris block ; block
+tetris UI ; gotoxy, block color
 
 todo 1. auto-generated destructor
 todo 2. gameClear()
